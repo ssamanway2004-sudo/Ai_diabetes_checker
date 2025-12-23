@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction Result | AI Diabetes Checker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#2f80ed;
+  --light-blue:#eaf2ff;
+  --text:#1f2d3d;
+  --muted:#6b7c93;
+  --white:#ffffff;
+  --border:#dbe7ff;
+
+  --low:#27ae60;
+  --medium:#f2c94c;
+  --high:#eb5757;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background:#f7faff;
+  color:var(--text);
+  padding-top:90px;
+}
+
+/* ================= NAVBAR ================= */
+header{
+  background:white;
+  padding:18px 7%;
+  position:fixed;
+  top:0;
+  width:100%;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  z-index:1000;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:var(--blue);
+}
+
+.nav-links a{
+  margin-left:28px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+}
+
+.nav-links a.active,
+.nav-links a:hover{
+  color:var(--blue);
+}
+
+.nav-btn{
+  background:var(--blue);
+  color:white;
+  padding:10px 22px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:var(--light-blue);
+  padding:80px 7% 60px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:800px;
+  margin:0 auto;
+}
+
+/* ================= RESULT CARD ================= */
+.result-section{
+  padding:70px 7%;
+}
+
+.result-card{
+  max-width:900px;
+  margin:auto;
+  background:white;
+  padding:50px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.06);
+  text-align:center;
+}
+
+.score-circle{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  margin:30px auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  border:6px solid var(--blue);
+}
+
+.score-circle span:first-child{
+  font-size:14px;
+  color:var(--muted);
+}
+
+.score-circle span:last-child{
+  font-size:46px;
+  font-weight:600;
+}
+
+.risk-text{
+  display:inline-block;
+  margin-top:20px;
+  padding:10px 30px;
+  border-radius:30px;
+  color:white;
+  font-weight:600;
+  font-size:18px;
+}
+
+/* ================= BAR ================= */
+.bar{
+  margin:35px 0;
+  height:14px;
+  background:#edf2f7;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.bar-fill{
+  height:100%;
+  width:0%;
+  background:var(--blue);
+  transition:width 1.5s ease;
+}
+
+/* ================= INFO ================= */
+.info{
+  margin-top:40px;
+  text-align:left;
+}
+
+.info h3{
+  color:var(--blue);
+  margin-bottom:10px;
+}
+
+.info p{
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:12px;
+}
+
+/* ================= BUTTONS ================= */
+.actions{
+  margin-top:35px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.actions a{
+  padding:12px 26px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.primary{
+  background:var(--blue);
+  color:white;
+}
+
+.secondary{
+  border:2px solid var(--blue);
+  color:var(--blue);
+}
+
+/* ================= DISCLAIMER ================= */
+.disclaimer{
+  margin-top:50px;
+  padding:20px;
+  background:#fff5f5;
+  border-left:5px solid var(--high);
+  font-size:14px;
+  color:#555;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:white;
+  padding:70px 7% 30px;
+  border-top:1px solid var(--border);
+  margin-top:80px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+  margin-bottom:30px;
+}
+
+footer h4{
+  color:var(--blue);
+  margin-bottom:10px;
+}
+
+footer a{
+  display:block;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.footer-bottom{
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .score-circle{
+    width:180px;
+    height:180px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">AI Diabetes Checker</div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('predict') }}">Check Risk</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('contact') }}" class="nav-btn">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Your Diabetes Risk Result</h1>
+  <p>
+    Based on the health details you provided, our AI model has
+    analyzed your data and generated the following risk estimate.
+  </p>
+</section>
+
+<section class="result-section">
+  <div class="result-card">
+
+    <div class="score-circle" id="circle">
+      <span>Estimated Risk</span>
+      <span id="score">--%</span>
+    </div>
+
+    <div class="risk-text" id="riskText">Calculating...</div>
+
+    <div class="bar">
+      <div class="bar-fill" id="barFill"></div>
+    </div>
+
+    <div class="info">
+      <h3>What This Means</h3>
+      <p id="message">
+        Your result indicates how likely you are to develop diabetes
+        based on statistical patterns learned by the model.
+      </p>
+    </div>
+
+    <div class="actions">
+      <a href="{{ url_for('predict') }}" class="secondary">Check Again</a>
+      <a href="{{ url_for('contact') }}" class="primary">Consult Doctor</a>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong>  
+      This prediction is generated by a machine learning model for
+      educational purposes only. It should not be considered a medical diagnosis.
+      Always consult a certified healthcare professional.
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>AI Diabetes Checker</h4>
+      <p style="font-size:14px;color:var(--muted)">
+        A student project using Machine Learning to estimate diabetes risk.
+      </p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('predict') }}">Check Risk</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 AI Diabetes Checker | Academic Project
+  </div>
+</footer>
+
+<script>
+const score = {{ risk_score }};
+document.getElementById("score").innerText = score + "%";
+document.getElementById("barFill").style.width = score + "%";
+
+const text = document.getElementById("riskText");
+const circle = document.getElementById("circle");
+
+if(score < 25){
+  text.innerText = "Low Risk";
+  text.style.background = "var(--low)";
+  circle.style.borderColor = "var(--low)";
+}
+else if(score < 50){
+  text.innerText = "Moderate Risk";
+  text.style.background = "var(--medium)";
+  circle.style.borderColor = "var(--medium)";
+}
+else{
+  text.innerText = "High Risk";
+  text.style.background = "var(--high)";
+  circle.style.borderColor = "var(--high)";
+}
+</script>
+
+</body>
+</html>

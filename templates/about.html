@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Project | AI Diabetes Checker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#2f80ed;
+  --light-blue:#eaf2ff;
+  --text:#1f2d3d;
+  --muted:#6b7c93;
+  --white:#ffffff;
+  --border:#dbe7ff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background:#f7faff;
+  color:var(--text);
+  padding-top:90px;
+}
+
+/* ================= NAVBAR ================= */
+header{
+  background:white;
+  padding:18px 7%;
+  position:fixed;
+  top:0;
+  width:100%;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  z-index:1000;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:var(--blue);
+}
+
+.nav-links a{
+  margin-left:28px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+}
+
+.nav-links a.active,
+.nav-links a:hover{
+  color:var(--blue);
+}
+
+.nav-btn{
+  background:var(--blue);
+  color:white;
+  padding:10px 22px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+/* ================= HERO ================= */
+/* ================= HERO ================= */
+.hero{
+  position: relative;
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.55),
+      rgba(0,0,0,0.55)
+    ),
+    url("https://i.pinimg.com/1200x/a9/81/3c/a9813c3d55f1cd147ceb16c13ee231db.jpg");
+  background-size: cover;
+  background-position: center;
+  padding:120px 7% 100px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:42px;
+  margin-bottom:14px;
+  color:#ffffff;
+  font-weight:600;
+}
+
+.hero p{
+  max-width:900px;
+  margin:auto;
+  color:#f1f5f9;
+  line-height:1.8;
+  font-size:17px;
+}
+
+/* ================= CONTENT ================= */
+.section{
+  padding:80px 7%;
+  max-width:1200px;
+  margin:auto;
+}
+
+.section h2{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:40px;
+  color:var(--blue);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:white;
+  padding:35px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.card h3{
+  margin-bottom:12px;
+  color:var(--blue);
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* ================= TEAM ================= */
+.team{
+  text-align:center;
+}
+
+.team img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:15px;
+  border:3px solid var(--border);
+}
+
+.team h4{
+  margin-bottom:5px;
+}
+
+.team span{
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:white;
+  padding:70px 7% 30px;
+  border-top:1px solid var(--border);
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+  margin-bottom:30px;
+}
+
+footer h4{
+  color:var(--blue);
+  margin-bottom:10px;
+}
+
+footer a{
+  display:block;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.footer-bottom{
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">AI Diabetes Checker</div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('predict') }}">Check Risk</a>
+      <a href="{{ url_for('about') }}" class="active">About</a>
+      <a href="{{ url_for('contact') }}" class="nav-btn">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>About the Project</h1>
+  <p>
+    AI Diabetes Checker is a machine learning based web application
+    developed as an academic project to estimate diabetes risk using
+    basic health parameters.
+  </p>
+</section>
+
+<section class="section">
+  <h2>Project Objective</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Why This Project?</h3>
+      <p>
+        Diabetes is a rapidly growing health issue worldwide.
+        Early risk identification can help individuals take
+        preventive measures before serious complications arise.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>What We Built</h3>
+      <p>
+        A simple and user-friendly web application that uses
+        a trained machine learning model to predict diabetes
+        risk based on user input data.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>How It Helps</h3>
+      <p>
+        The system provides awareness and preliminary risk insight.
+        It encourages users to consult medical professionals
+        for proper diagnosis and treatment.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Technology Used</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Machine Learning</h3>
+      <p>
+        A supervised learning model trained on medical datasets
+        to identify patterns related to diabetes risk.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Backend</h3>
+      <p>
+        Flask framework is used to handle routing, model loading,
+        and prediction processing.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Frontend</h3>
+      <p>
+        Clean and responsive user interface built using
+        HTML and CSS for easy interaction.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Project Team</h2>
+
+  <div class="grid">
+    <div class="card team">
+      <img src="https://i.pinimg.com/736x/73/55/2b/73552b7ed30adc2ed9e467351803dad2.jpg">
+      <h4>Student Developer</h4>
+      <span>Machine Learning & Web Development</span>
+    </div>
+
+    <div class="card team">
+      <img src="https://i.pinimg.com/1200x/6f/73/37/6f733733f12d42ce5f72e44c29fd0dc6.jpg">
+      <h4>Project Guide</h4>
+      <span>Faculty Supervisor</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>AI Diabetes Checker</h4>
+      <p style="font-size:14px;color:var(--muted)">
+        An academic machine learning project developed for educational purposes.
+      </p>
+    </div>
+
+    <div>
+      <h4>Navigation</h4>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('predict') }}">Check Risk</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 AI Diabetes Checker | Academic Project
+  </div>
+</footer>
+
+</body>
+</html>

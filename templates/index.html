@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Diabetes Checker</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#2f80ed;
+  --light-blue:#eaf2ff;
+  --text:#1f2d3d;
+  --muted:#6b7c93;
+  --white:#ffffff;
+}
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background:#f7faff;
+  color:var(--text);
+}
+
+/* ================= NAVBAR ================= */
+header{
+  background:white;
+  padding:18px 7%;
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:var(--blue);
+}
+
+.nav-links a{
+  margin-left:28px;
+  color:var(--text);
+  font-weight:500;
+  text-decoration:none;
+}
+
+.nav-links a:hover{
+  color:var(--blue);
+}
+
+.nav-btn{
+  padding:10px 20px;
+  background:var(--blue);
+  color:white;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+/* ================= HERO ================= */
+/* ================= HERO ================= */
+.hero{
+  position: relative;
+  padding:160px 7% 120px;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  align-items:center;
+  gap:50px;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.55),
+      rgba(0,0,0,0.55)
+    ),
+    url("https://i.pinimg.com/736x/26/59/3e/26593e2794fa3b5ce6ad93fdb3f0da11.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h1{
+  font-size:48px;
+  line-height:1.2;
+  margin-bottom:18px;
+  color:#ffffff;
+}
+
+.hero p{
+  color:#f1f5f9;
+  font-size:16px;
+  margin-bottom:30px;
+  max-width:520px;
+}
+
+.hero a{
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  padding:14px 34px;
+  border-radius:30px;
+  font-weight:500;
+  text-decoration:none;
+}
+
+.hero a:hover{
+  opacity:0.95;
+}
+
+/* Right box */
+.hero-box{
+  background:rgba(255,255,255,0.92);
+  border-radius:22px;
+  padding:60px;
+  text-align:center;
+}
+
+.hero-box span{
+  display:block;
+  font-size:18px;
+  color:var(--blue);
+  margin-bottom:10px;
+}
+
+/* ================= SECTION ================= */
+.section{
+  padding:90px 7%;
+  background:white;
+}
+
+.section.light{
+  background:var(--light-blue);
+}
+
+.section h2{
+  font-size:34px;
+  text-align:center;
+  margin-bottom:16px;
+}
+
+.section p{
+  text-align:center;
+  max-width:780px;
+  margin:0 auto 50px;
+  color:var(--muted);
+}
+
+/* ================= FEATURES ================= */
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:white;
+  padding:32px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.06);
+}
+
+.card h3{
+  margin-bottom:12px;
+  font-size:20px;
+  color:var(--blue);
+}
+
+.card p{
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:white;
+  padding:70px 7% 30px;
+  border-top:1px solid #e6edfa;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+  margin-bottom:40px;
+}
+
+footer h4{
+  margin-bottom:15px;
+  color:var(--blue);
+}
+
+footer a{
+  display:block;
+  margin-bottom:8px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:14px;
+}
+
+footer a:hover{
+  color:var(--blue);
+}
+
+.footer-bottom{
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .hero p{
+    margin:0 auto 30px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="navbar">
+    <div class="logo">AI Diabetes Checker</div>
+
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('predict') }}">Check Risk</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('contact') }}" class="nav-btn">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Smarter Way to Assess Diabetes Risk</h1>
+    <p>
+      AI Diabetes Checker is a machine learning–powered system that evaluates
+      key health indicators and provides an early insight into potential
+      diabetes risk — helping users take timely preventive action.
+    </p>
+    <a href="{{ url_for('predict') }}">Start Health Assessment</a>
+  </div>
+
+  <div class="hero-box">
+    <span>AI + Healthcare</span>
+    <h3>Fast • Accurate • Educational</h3>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <h2>How AI Diabetes Checker Works</h2>
+  <p>
+    Our system analyzes medically relevant parameters using a trained
+    machine learning model to generate a simple and understandable risk result.
+  </p>
+
+  <div class="features">
+    <div class="card">
+      <h3>Health Data Input</h3>
+      <p>
+        Users provide basic clinical details such as glucose level,
+        BMI, age, blood pressure, and family history.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>AI Model Evaluation</h3>
+      <p>
+        A trained classification model processes the inputs and
+        detects hidden patterns linked to diabetes risk.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Risk Result</h3>
+      <p>
+        The system returns a clear outcome indicating whether the
+        user falls under a low or high diabetes risk category.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="section light">
+  <h2>Technology Behind the System</h2>
+  <p>
+    Built using reliable data science tools and modern web technologies,
+    the project focuses on accuracy, simplicity, and usability.
+  </p>
+
+  <div class="features">
+    <div class="card">
+      <h3>Machine Learning</h3>
+      <p>
+        Random Forest–based classification ensures stable and
+        well-balanced prediction results.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Python & Flask</h3>
+      <p>
+        Flask provides a lightweight backend framework for
+        handling predictions and routing.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>User-Friendly Interface</h3>
+      <p>
+        Clean UI design allows users to easily understand
+        and interact with the system.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>AI Diabetes Checker</h4>
+      <p style="color:var(--muted);font-size:14px">
+        A student-focused AI healthcare project designed
+        to promote awareness and early risk identification.
+      </p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('predict') }}">Check Risk</a>
+      <a href="{{ url_for('about') }}">About Project</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+
+    <div>
+      <h4>Disclaimer</h4>
+      <p style="color:var(--muted);font-size:14px">
+        This system is for educational purposes only
+        and does not replace professional medical advice.
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 AI Diabetes Checker | Student Project
+  </div>
+</footer>
+
+</body>
+</html>
